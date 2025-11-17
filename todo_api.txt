@@ -1,0 +1,29 @@
+Feature: To-Do List API Testing
+
+  Scenario: Create a new task
+    Given the to-do list is empty
+    When I send a POST request to "/tasks" with the task details:
+      | title           | dueDate      | completed |
+      | "Buy groceries" | "2024-08-20" | false     |
+    Then the response status code should be 201
+    And the response should contain the task with the title "Buy groceries"
+
+  Scenario: Retrieve an existing task
+    Given a task exists with the title "Buy groceries"
+    When I send a GET request to "/tasks/1"
+    Then the response status code should be 200
+    And the response should contain the task with the title "Buy groceries"
+
+  Scenario: Update an existing task
+    Given a task exists with the title "Buy groceries"
+    When I send a PUT request to "/tasks/1" with the updated details:
+      | title           | dueDate      | completed |
+      | "Buy groceries" | "2024-08-21" | true      |
+    Then the response status code should be 200
+    And the task with ID 1 should be marked as completed
+
+  Scenario: Delete an existing task
+    Given a task exists with the title "Buy groceries"
+    When I send a DELETE request to "/tasks/1"
+    Then the response status code should be 204
+    And the task should no longer exist when I send a GET request to "/tasks/1"
